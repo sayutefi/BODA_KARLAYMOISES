@@ -11,7 +11,7 @@
 <style>
 :root{color-scheme:light dark;--sun:#f2b705;--esp:#1f170b;--cream:light-dark(#f6efe1,#17110a);--paper:light-dark(#fffaf0,#211a10);--ink:light-dark(#2e2311,#f3e9d2);--soft:light-dark(#76654a,#c4b28c);--wood:light-dark(#8a5a2b,#d9a463);--line:light-dark(#e3d4b2,#3a2e1b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 "Josefin Sans",system-ui,sans-serif;font-weight:300;overflow-x:clip}
 body.locked{overflow:hidden}
 .script{font-family:"Pinyon Script",cursive;font-weight:400}
@@ -276,6 +276,13 @@ input,select,textarea{font:16px "Josefin Sans",sans-serif;padding:12px 14px;bord
 .opts input:focus-visible+span{outline:3px solid var(--sun);outline-offset:3px}
 .msg{text-align:center;font-size:15px;min-height:1.5em;color:#cdbb95;margin:0}
 .msg a{color:var(--sun)}
+.btn.ghost{background:none;border:1px solid rgba(242,183,5,.6);color:#f3e9d2}
+.btn[disabled]{opacity:.6;cursor:wait}
+.done{max-width:520px;margin:26px auto 0;text-align:center;border:1px solid rgba(242,183,5,.5);border-radius:20px;padding:30px 22px;background:rgba(242,183,5,.08)}
+.done .ok{width:60px;height:60px;border-radius:50%;background:var(--sun);color:#2e2311;font-size:30px;display:grid;place-items:center;margin:0 auto 12px}
+.done .t{font:italic 500 26px/1.3 "Cormorant Garamond",serif;margin:0 0 6px;color:#fff}
+.done p{margin:0 0 18px;color:#cdbb95}
+.err2{color:#ffb4a8}
 .alt{text-align:center;font-size:15px;color:#cdbb95;margin:6px 0 0}
 </style>
 <section class="rsvp" id="rsvp">
@@ -288,6 +295,12 @@ input,select,textarea{font:16px "Josefin Sans",sans-serif;padding:12px 14px;bord
       <p id="plbl">lugares</p>
       <span class="adults">NO NIÑOS</span>
     </div>
+    <div class="done" id="done" hidden>
+      <div class="ok" aria-hidden="true">✓</div>
+      <p class="t" id="donet"></p>
+      <p id="dones"></p>
+      <button class="btn ghost" type="button" id="change">Cambiar mi respuesta</button>
+    </div>
     <form id="f">
       <label>Tu nombre<input id="nom" required autocomplete="name" placeholder="Nombre y apellido"></label>
       <div class="opts" role="radiogroup" aria-label="¿Asistirás?">
@@ -296,7 +309,8 @@ input,select,textarea{font:16px "Josefin Sans",sans-serif;padding:12px 14px;bord
       </div>
       <label id="numwrap">Número de asistentes<select id="num"></select></label>
       <label>Mensaje para los novios (opcional)<textarea id="txt" rows="3"></textarea></label>
-      <button class="btn" type="submit">Enviar confirmación por WhatsApp</button>
+      <button class="btn" type="submit" id="send">Confirmar asistencia</button>
+      <button class="btn ghost" type="button" id="wa">Avisar también por WhatsApp</button>
       <p class="msg" id="msg" aria-live="polite"></p>
       <p class="alt">¿Prefieres llamar o mandar mensaje? 993 432 5040</p>
     </form>
@@ -319,13 +333,14 @@ input,select,textarea{font:16px "Josefin Sans",sans-serif;padding:12px 14px;bord
   </div>
 </footer>
 
+<script src="config.js"></script>
 <script src="invitados.js"></script>
 <script>
 {
 // ====== Datos fáciles de editar ======
 const FECHA = new Date(2027, 2, 21, 18, 0, 0);   // 21 de marzo de 2027, 6:00 p. m.
 const WHATSAPP = "529934325040";
-const PASES_SIN_CODIGO = 2;                        // si alguien abre el link sin código
+const PASES_SIN_CODIGO = 2;                          // si alguien abre el link sin código
 const ITINERARIO = [["6:00 p. m.","Ceremonia religiosa"],["7:30 p. m.","Brindis y cóctel"],["7:30 p. m.","Recepción"],["9:00 p. m.","Entrada de los novios"]];
 const FOTOS = [["balcon2","","Karla en el balcón y Moisés a su lado"],["auto2","","Los novios en el auto clásico"],["manos","","Manos con anillo entre girasoles"],["auto","","Junto al auto clásico"],["banca","","Los novios en una banca rústica"],["arco","","Abrazados bajo el arco"],["balcon","","Frente a la puerta de madera"],["byn","","Retrato en blanco y negro en el auto"]];
 // =====================================
@@ -371,41 +386,97 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowLeft") show(cur - 1);
 });
 
-// pase personalizado por código: ?i=fp3k8
+// ====== Invitado personalizado (?i=codigo) y confirmaciones ======
+const API = (window.API_URL || "").trim();
 let code = "", guest = null;
 try { code = (new URLSearchParams(location.search).get("i") || "").trim().toLowerCase(); } catch {}
-try { guest = (window.INVITADOS || {})[code] || null; } catch {}
-const pases = guest ? guest[1] : PASES_SIN_CODIGO;
-if (guest) {
-  $("inv").textContent = `${guest[0]}, hemos reservado en su honor`;
-  $("pases").textContent = pases;
-  $("plbl").textContent = pases === 1 ? "lugar" : "lugares";
-  $("nom").value = guest[0];
-} else {
-  $("passbox").style.display = "none";
+
+const setPases = n => {
+  $("num").innerHTML = Array.from({length:n}, (_, i) => `<option>${i+1}</option>`).join("");
+  $("num").value = n;
+};
+const applyGuest = g => {
+  guest = g;
+  $("passbox").style.display = "";
+  $("inv").textContent = `${g.nombre}, hemos reservado en su honor`;
+  $("pases").textContent = g.pases;
+  $("plbl").textContent = g.pases === 1 ? "lugar" : "lugares";
+  $("nom").value = g.nombre;
+  $("nom").readOnly = true;
+  setPases(g.pases);
+  if (g.confirmacion) showDone(g.nombre, g.confirmacion.asiste, g.confirmacion.personas, true);
+};
+const showDone = (nombre, asiste, personas, previa) => {
+  const first = String(nombre).split(" ")[0];
+  $("donet").textContent = asiste ? `¡Gracias, ${nombre}!` : `Gracias por avisarnos, ${first}`;
+  $("dones").textContent = asiste
+    ? `${previa ? "Ya tenemos registrada tu confirmación" : "Tu confirmación quedó registrada"}: ${personas} ${personas === 1 ? "persona" : "personas"}. ¡Nos vemos el 21 de marzo!`
+    : `${previa ? "Ya tenemos registrado" : "Registramos"} que no podrás acompañarnos. Te vamos a extrañar.`;
+  $("done").hidden = false;
+  $("f").hidden = true;
+};
+$("change").onclick = () => { $("done").hidden = true; $("f").hidden = false; $("msg").textContent = ""; };
+
+$("passbox").style.display = "none";
+setPases(PASES_SIN_CODIGO);
+if (code) {
+  $("passbox").style.display = "";
+  $("inv").textContent = "Cargando tu pase…";
+  $("pases").textContent = "";
+  $("plbl").textContent = "";
+  const fallback = () => {
+    const l = (window.INVITADOS || {})[code];
+    if (l) applyGuest({ nombre: l[0], pases: l[1], confirmacion: null });
+    else $("passbox").style.display = "none";
+  };
+  if (API) {
+    fetch(`${API}?action=guest&code=${encodeURIComponent(code)}`)
+      .then(r => r.json())
+      .then(d => d.ok ? applyGuest({ nombre: String(d.nombre), pases: Number(d.pases) || 1, confirmacion: d.confirmacion }) : fallback())
+      .catch(fallback);
+  } else fallback();
 }
-$("num").innerHTML = Array.from({length:pases}, (_, i) => `<option>${i+1}</option>`).join("");
-$("num").value = pases;
 
 document.querySelectorAll('input[name=va]').forEach(r => r.addEventListener("change", () => {
   $("numwrap").style.display = document.querySelector('input[name=va]:checked').value === "si" ? "" : "none";
 }));
 
-$("f").addEventListener("submit", e => {
-  e.preventDefault();
-  const nom = $("nom").value.trim();
-  const va = document.querySelector('input[name=va]:checked').value === "si";
-  const txt = $("txt").value.trim();
-  let m = va ? `¡Hola, Karla y Moisés! Soy ${nom} y confirmo mi asistencia a su boda el 21 de marzo. Asistiremos ${$("num").value} persona(s).`
-             : `¡Hola, Karla y Moisés! Soy ${nom}. Lo siento mucho, no podré asistir a su boda, pero les deseo lo mejor.`;
-  if (txt) m += `\n\n${txt}`;
-  if (guest) m += `\n\n(Invitación: ${guest[0]} · código ${code})`;
+const datos = () => ({
+  nombre: $("nom").value.trim(),
+  asiste: document.querySelector('input[name=va]:checked').value === "si",
+  personas: Number($("num").value) || 1,
+  mensaje: $("txt").value.trim()
+});
+const abrirWhatsApp = () => {
+  const d = datos();
+  let m = d.asiste ? `¡Hola, Karla y Moisés! Soy ${d.nombre} y confirmo mi asistencia a su boda el 21 de marzo. Asistiremos ${d.personas} persona(s).`
+                   : `¡Hola, Karla y Moisés! Soy ${d.nombre}. Lo siento mucho, no podré asistir a su boda, pero les deseo lo mejor.`;
+  if (d.mensaje) m += `\n\n${d.mensaje}`;
+  if (guest) m += `\n\n(Invitación: ${guest.nombre} · código ${code})`;
   const a = document.createElement("a");
   a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(m)}`;
   a.target = "_blank"; a.rel = "noopener";
-  a.textContent = "Abrir WhatsApp para enviar tu confirmación";
-  $("msg").replaceChildren(a);
   a.click();
+};
+$("wa").onclick = () => { if (!$("nom").value.trim()) { $("nom").focus(); $("msg").textContent = "Escribe tu nombre primero."; return; } abrirWhatsApp(); };
+
+$("f").addEventListener("submit", async e => {
+  e.preventDefault();
+  const d = datos();
+  if (!d.nombre) { $("nom").focus(); return; }
+  if (!API) { abrirWhatsApp(); return; }
+  const btn = $("send");
+  btn.disabled = true; btn.textContent = "Guardando…"; $("msg").textContent = "";
+  try {
+    const r = await fetch(API, { method: "POST", body: JSON.stringify({ action: "confirm", codigo: guest ? code : "", ...d }) });
+    const res = await r.json();
+    if (!res.ok) throw new Error(res.error);
+    showDone(res.nombre, res.asiste, res.personas, false);
+  } catch (err) {
+    $("msg").innerHTML = '<span class="err2">No se pudo guardar tu confirmación. Inténtalo de nuevo o avísanos por WhatsApp.</span>';
+  } finally {
+    btn.disabled = false; btn.textContent = "Confirmar asistencia";
+  }
 });
 // transiciones al hacer scroll
 const sel = ".verse .sf, .verse blockquote, .verse cite, .verse p, .yes .tx > *, .fam .kick, .fam h2, .names > *, .par > div, .when .kick, .when h2, .ticket, .steps li, #momentos .kick, #momentos h2, .mos button, .dress .wrap > *, .sw div, .gift .wrap > *, .rsvp .kick, .rsvp h2, .pass, form > *, .end .wrap > *";
