@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karla &amp; Moisés · Nuestra boda</title>
+<meta name="claude:search" content="Invitación web de boda con estilo vintage y girasoles. Se abre tocando un sello de cera; luego muestra los nombres, la fecha con cuenta regresiva, un versículo, los padres, el itinerario, una galería de fotos, el código de vestimenta, la mesa de regalos, el pase de invitados y la confirmación por WhatsApp. Tonos café espresso, crema y amarillo girasol, como una invitación de los años 40.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Josefin+Sans:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sun:#f2b705;--esp:#1f170b;--cream:light-dark(#f6efe1,#17110a);--paper:light-dark(#fffaf0,#211a10);--ink:light-dark(#2e2311,#f3e9d2);--soft:light-dark(#76654a,#c4b28c);--wood:light-dark(#8a5a2b,#d9a463);--line:light-dark(#e3d4b2,#3a2e1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 "Josefin Sans",system-ui,sans-serif;font-weight:300;overflow-x:clip}
+body.locked{overflow:hidden}
+.script{font-family:"Pinyon Script",cursive;font-weight:400}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+h2{font:400 clamp(46px,8vw,68px)/1.05 "Pinyon Script",cursive;margin:0 0 .25em;color:var(--wood);text-align:center}
+.kick{display:block;text-align:center;font-size:14px;font-weight:600;letter-spacing:.32em;color:var(--soft);margin-bottom:6px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+section{padding:84px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 28px;border-radius:999px;background:var(--sun);color:#2e2311;font:600 15px "Josefin Sans",sans-serif;letter-spacing:.06em;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{filter:brightness(.94)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.sf{display:block;margin:0 auto 14px;width:46px;height:46px}
+html{scroll-behavior:smooth}
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.zm{transform:scale(1.08);opacity:0}
+.rv.vis{opacity:1;transform:none}
+.hero img{animation:kb 20s ease-out both}
+@keyframes kb{from{transform:scale(1.14)}}
+.hero .in>*{opacity:0;transform:translateY(24px);transition:opacity 1.1s ease,transform 1.1s ease}
+body.opened .hero .in>*{opacity:1;transform:none}
+body.opened .hero .in>*:nth-child(2){transition-delay:.25s}body.opened .hero .in>*:nth-child(3){transition-delay:.5s}body.opened .hero .in>*:nth-child(4){transition-delay:.7s}body.opened .hero .in>*:nth-child(5){transition-delay:.9s}
+.cover.open .seal{transform:scale(1.6) rotate(25deg);opacity:0;transition:transform .7s ease,opacity .7s ease;animation:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv,.hero .in>*{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body class="locked">
+
+<style>
+.cover{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--esp) url(img/byn.jpg) center/cover;color:#f3e9d2;text-align:center;transition:opacity .9s ease,visibility .9s}
+.cover::before{content:"";position:absolute;inset:0;background:rgba(24,17,7,.82)}
+.cover .in{position:relative;padding:20px}
+.cover p{margin:0;font-size:14px;letter-spacing:.32em}
+.cover .nm{font:400 clamp(44px,10vw,72px)/1.1 "Pinyon Script",cursive;margin:10px 0 28px;color:#f3e9d2}
+.seal{width:132px;height:132px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#ffd34d,#e09a00 55%,#a86d00);box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 -6px 14px rgba(0,0,0,.25),inset 0 4px 10px rgba(255,255,255,.35);color:#3a2706;font:400 44px/1 "Pinyon Script",cursive;display:grid;place-items:center;margin:0 auto;animation:pulse 2.4s ease-in-out infinite}
+.seal span{display:grid;place-items:center;width:104px;height:104px;border-radius:50%;border:2px dashed rgba(58,39,6,.45)}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.cover small{display:block;margin-top:22px;font-size:15px;opacity:.85}
+.cover.open{opacity:0;visibility:hidden}
+</style>
+<div class="cover" id="cover">
+  <div class="in">
+    <p>ESTÁS INVITADO A LA BODA DE</p>
+    <div class="nm">Karla &amp; Moisés</div>
+    <button class="seal" id="seal" aria-label="Abrir la invitación"><span>K&amp;M</span></button>
+    <small>Toca el sello para abrir</small>
+  </div>
+</div>
+
+<style>
+.hero{position:relative;min-height:100svh;display:grid;place-items:end center;color:#fff;text-align:center;overflow:hidden;padding:0}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(20,14,4,.15) 30%,rgba(20,14,4,.8))}
+.hero .in{position:relative;z-index:1;padding:0 20px 9vh}
+.hero small{display:block;font-size:15px;letter-spacing:.3em;margin-bottom:6px}
+.hero h1{font:400 clamp(60px,13vw,120px)/1 "Pinyon Script",cursive;margin:0;text-shadow:0 2px 20px rgba(0,0,0,.4)}
+.hero h1 b{display:block;font-weight:400;font-size:.5em;color:var(--sun);margin:.1em 0}
+.hero .date{font:italic 500 clamp(22px,4vw,28px) "Cormorant Garamond",serif;margin:14px 0 26px}
+.cd{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+.cd div{background:rgba(255,253,247,.14);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:10px 0;width:76px}
+.cd b{display:block;font-size:30px;font-weight:600;line-height:1.1}
+.cd span{font-size:13px}
+</style>
+<header class="hero">
+  <img src="img/arco.jpg" alt="Karla y Moisés abrazados bajo un arco de madera con un ramo de girasoles">
+  <div class="in">
+    <small>NOS CASAMOS</small>
+    <h1>Karla <b>&amp;</b> Moisés</h1>
+    <p class="date">Domingo 21 de marzo de 2027 · Salón Jardín Monte Frío</p>
+    <div class="cd" aria-label="Cuenta regresiva">
+      <div><b id="d">–</b><span>días</span></div>
+      <div><b id="h">–</b><span>horas</span></div>
+      <div><b id="m">–</b><span>min</span></div>
+      <div><b id="s">–</b><span>seg</span></div>
+    </div>
+    <a class="btn" href="#rsvp">Confirmar asistencia</a>
+  </div>
+</header>
+
+<style>
+.verse{background:var(--esp);color:#f3e9d2;text-align:center;padding:96px 0}
+.verse blockquote{margin:0 auto;max-width:20em;font:italic 500 clamp(28px,4.6vw,42px)/1.25 "Cormorant Garamond",serif}
+.verse cite{display:block;margin-top:18px;font:600 14px "Josefin Sans";letter-spacing:.3em;font-style:normal;color:var(--sun)}
+.verse p{max-width:34em;margin:40px auto 0;color:#cdbb95}
+</style>
+<section class="verse">
+  <div class="wrap">
+    <svg class="sf" viewBox="-50 -50 100 100" aria-hidden="true"></svg>
+    <blockquote>“Las muchas aguas no podrán apagar el amor, ni lo ahogarán los ríos.”</blockquote>
+    <cite>CANTARES 8:7</cite>
+    <p>Dios unió nuestros caminos frente al mar… y hoy, con su bendición y la de nuestros padres, queremos compartir contigo el día en que nos convertimos en uno.</p>
+  </div>
+</section>
+
+<style>
+.yes{overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:80vh;background:var(--paper)}
+.yes img{width:100%;height:100%;object-fit:cover;display:block}
+.yes .tx{display:grid;place-content:center;padding:60px 8%;text-align:center}
+.yes .tx .big{font:400 clamp(48px,7vw,76px)/1.05 "Pinyon Script",cursive;color:var(--wood);margin:0}
+.yes .tx p:not(.big){font:italic 500 21px/1.5 "Cormorant Garamond",serif;color:var(--soft);margin:18px 0 0}
+@media(max-width:760px){.yes{grid-template-columns:1fr}.yes img{aspect-ratio:4/3;height:auto}}
+</style>
+<section class="yes" style="padding:0">
+  <img src="img/manos.jpg" alt="Manos entrelazadas con el anillo de compromiso entre girasoles" loading="lazy">
+  <div class="tx">
+    <span class="kick">NUESTRA HISTORIA</span>
+    <p class="big">Aquel atardecer dijo que sí</p>
+    <p>Y desde entonces cada día ha sido una razón más para decir “acepto”.</p>
+  </div>
+</section>
+
+<style>
+.fam{text-align:center}
+.fam .names{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:20px;max-width:900px;margin:10px auto 0}
+.fam .who{font:600 clamp(20px,3vw,26px)/1.3 "Cormorant Garamond",serif}
+.fam .amp{font:400 70px/1 "Pinyon Script",cursive;color:var(--sun)}
+.fam .par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;max-width:900px;margin:44px auto 0;border-top:1px solid var(--line);padding-top:36px}
+.fam .par b{display:block;font-weight:600;font-size:13px;letter-spacing:.24em;color:var(--wood);margin-bottom:8px}
+.fam .par p{margin:0;font:500 20px/1.5 "Cormorant Garamond",serif}
+@media(max-width:620px){.fam .names{grid-template-columns:1fr;gap:4px}.fam .par{grid-template-columns:1fr}}
+</style>
+<section class="fam">
+  <div class="wrap">
+    <span class="kick">CON LA BENDICIÓN DE DIOS Y DE NUESTROS PADRES</span>
+    <h2>Los novios</h2>
+    <div class="names">
+      <div class="who">Karla Jaziel<br>Chacón de la Cruz</div>
+      <div class="amp">&amp;</div>
+      <div class="who">Moisés de Jesús<br>López Sánchez</div>
+    </div>
+    <div class="par">
+      <div><b>PADRES DE LA NOVIA</b><p>Juan Carlos Chacón Suchiapa<br>Gabriela de la Cruz Márquez</p></div>
+      <div><b>PADRES DEL NOVIO</b><p>Paulo César López Rizo<br>Nancy de Jesús Sánchez Cruz</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.when{position:relative;color:#f3e9d2;text-align:center;background:var(--esp) url(img/auto.jpg) center/cover;background-attachment:fixed}
+.when::before{content:"";position:absolute;inset:0;background:rgba(24,17,7,.84)}
+.when .wrap{position:relative}
+.when .kick{color:#cdbb95}.when h2{color:var(--sun);margin-bottom:.5em}
+.ticket{display:grid;grid-template-columns:200px minmax(0,1fr);max-width:760px;margin:0 auto;background:#fffaf0;color:#2e2311;border-radius:20px;overflow:hidden;text-align:left;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.stub{position:relative;background:var(--sun);display:grid;place-content:center;text-align:center;padding:30px 12px;border-right:3px dashed #2e2311}
+.stub::before,.stub::after{content:"";position:absolute;right:-16px;width:30px;height:30px;border-radius:50%;background:#2a2012}
+.stub::before{top:-15px}.stub::after{bottom:-15px}
+.stub b{font-weight:600;font-size:13px;letter-spacing:.24em}
+.stub .day{font:600 88px/1 "Cormorant Garamond",serif;margin:4px 0}
+.tk{padding:30px 32px}
+.tk .place{font:600 clamp(26px,3.6vw,34px)/1.1 "Cormorant Garamond",serif}
+.tk .sub{font-size:15px;color:#76654a;margin:4px 0 20px}
+.steps{list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
+.steps li{border-top:1px solid #e3d4b2;padding-top:10px}
+.steps time{display:block;font-weight:600;font-size:15px}
+.steps span{font:italic 500 21px/1.2 "Cormorant Garamond",serif}
+.tk .btn{background:#2e2311;color:#fbf6ea}
+@media(max-width:640px){.ticket{grid-template-columns:1fr}.stub{border-right:0;border-bottom:3px dashed #2e2311;padding:22px 12px;display:flex;justify-content:center;align-items:baseline;gap:12px}.stub .day{font-size:60px}.stub::before,.stub::after{top:auto;bottom:-16px;right:auto}.stub::before{left:-15px}.stub::after{right:-15px}.tk{padding:26px 22px}.when{background-attachment:scroll}}
+@media(max-width:380px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="when" id="lugar">
+  <div class="wrap">
+    <span class="kick">CEREMONIA Y RECEPCIÓN</span>
+    <h2>El gran día</h2>
+    <div class="ticket">
+      <div class="stub"><b>DOMINGO</b><div class="day">21</div><b>MARZO 2027</b></div>
+      <div class="tk">
+        <div class="place">Salón Jardín Monte Frío</div>
+        <p class="sub">Ceremonia en el jardín</p>
+        <ol class="steps" id="steps"></ol>
+        <a class="btn" href="https://share.google/3vf9VCA6X2CG4Zutq" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.mos{columns:3;column-gap:14px;margin-top:30px}
+.mos button{display:block;width:100%;padding:0;margin:0 0 14px;border:0;border-radius:14px;overflow:hidden;cursor:zoom-in;background:var(--line);break-inside:avoid}
+.mos img{width:100%;height:auto;display:block;transition:transform .6s}
+.mos button:hover img{transform:scale(1.04)}
+@media(max-width:760px){.mos{columns:2;column-gap:10px}.mos button{margin-bottom:10px}}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(15,10,4,.94);display:none;place-items:center}
+.lb.on{display:grid}
+.lb img{max-width:92vw;max-height:84vh;border-radius:10px}
+.lb button{position:absolute;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);color:#fff;font-size:26px;cursor:pointer}
+.lb .x{top:16px;right:16px}.lb .p{left:12px;top:50%}.lb .n{right:12px;top:50%}
+</style>
+<section id="momentos">
+  <div class="wrap">
+    <span class="kick">MOMENTOS</span>
+    <h2>Antes del sí</h2>
+    <div class="mos" id="mos"></div>
+  </div>
+</section>
+<div class="lb" id="lb" role="dialog" aria-label="Foto ampliada">
+  <img id="lbimg" alt="">
+  <button class="x" id="lbx" aria-label="Cerrar">×</button>
+  <button class="p" id="lbp" aria-label="Anterior">‹</button>
+  <button class="n" id="lbn" aria-label="Siguiente">›</button>
+</div>
+
+<style>
+.dress{background:var(--paper);border-block:1px solid var(--line);text-align:center}
+.dress .big{font:600 clamp(30px,5vw,44px)/1.1 "Cormorant Garamond",serif;margin:0}
+.dress p{max-width:34em;margin:14px auto 0;color:var(--soft)}
+.sw{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:30px 0 0}
+.sw div{display:grid;justify-items:center;gap:8px;font-size:14px}
+.sw i{width:56px;height:56px;border-radius:50%;border:3px solid var(--paper);box-shadow:0 0 0 1px var(--line)}
+.sw .no i{background:#fff;position:relative;overflow:hidden}
+.sw .no i::after{content:"";position:absolute;left:-10%;top:50%;width:120%;height:2px;background:#b3261e;transform:rotate(-45deg)}
+</style>
+<section class="dress">
+  <div class="wrap">
+    <span class="kick">CÓDIGO DE VESTIMENTA</span>
+    <p class="big">Formal</p>
+    <p>Los tonos tierra, arena y lila son bienvenidos. Te pedimos reservar el blanco para la novia.</p>
+    <div class="sw">
+      <div><i style="background:#8a5a2b"></i>Tierra</div>
+      <div><i style="background:#d8bf94"></i>Arena</div>
+      <div><i style="background:#b9a2c9"></i>Lila</div>
+      <div class="no"><i></i>Blanco</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.gift{text-align:center}
+.gift p{max-width:32em;margin:0 auto;font:italic 500 21px/1.5 "Cormorant Garamond",serif;color:var(--soft)}
+.gcard{max-width:440px;margin:30px auto 0;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:30px 24px}
+.gcard b{display:block;font-size:13px;letter-spacing:.24em;font-weight:600;color:var(--wood)}
+.gcard .num{font:600 40px/1.2 "Cormorant Garamond",serif;margin:6px 0 18px;letter-spacing:.04em}
+</style>
+<section class="gift" id="regalos">
+  <div class="wrap">
+    <span class="kick">MESA DE REGALOS</span>
+    <h2>Un detalle</h2>
+    <p>Tu presencia es nuestro mejor regalo; si deseas tener un detalle con nosotros, te dejamos nuestra mesa.</p>
+    <div class="gcard">
+      <b>LIVERPOOL · NÚMERO DE EVENTO</b>
+      <div class="num">60024147</div>
+      <a class="btn" href="https://mesaderegalos.liverpool.com.mx/milistaderegalos/60024147" target="_blank" rel="noopener">Ver mesa de regalos</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.rsvp{background:var(--esp);color:#f3e9d2}
+.rsvp h2{color:var(--sun)}.rsvp .kick{color:#cdbb95}
+.pass{max-width:520px;margin:20px auto 0;border:1px solid rgba(242,183,5,.5);border-radius:20px;padding:24px;text-align:center;background:rgba(242,183,5,.06)}
+.pass .who{font:italic 500 22px "Cormorant Garamond",serif;color:#cdbb95;margin:0}
+.pass .n{font:600 64px/1 "Cormorant Garamond",serif;color:var(--sun);margin:6px 0 2px}
+.pass p{margin:0}
+.pass .adults{display:inline-block;margin-top:12px;font-size:14px;letter-spacing:.2em;font-weight:600;border-top:1px solid rgba(255,255,255,.2);padding-top:10px}
+form{max-width:520px;margin:30px auto 0;display:grid;gap:16px}
+label{display:grid;gap:6px;font-size:15px;font-weight:400}
+input,select,textarea{font:16px "Josefin Sans",sans-serif;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:#fffaf0;color:#2e2311;min-height:50px;width:100%}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.opts label{display:block;cursor:pointer}
+.opts input{position:absolute;opacity:0;width:1px;height:1px}
+.opts span{display:grid;place-items:center;text-align:center;min-height:64px;border-radius:14px;border:1px solid rgba(255,255,255,.3);padding:8px;line-height:1.25}
+.opts span small{display:block;font-size:13px;opacity:.75}
+.opts input:checked+span{background:var(--sun);color:#2e2311;border-color:var(--sun)}
+.opts input:focus-visible+span{outline:3px solid var(--sun);outline-offset:3px}
+.msg{text-align:center;font-size:15px;min-height:1.5em;color:#cdbb95;margin:0}
+.msg a{color:var(--sun)}
+.alt{text-align:center;font-size:15px;color:#cdbb95;margin:6px 0 0}
+</style>
+<section class="rsvp" id="rsvp">
+  <div class="wrap">
+    <span class="kick">ANTES DEL 15 DE ENERO DE 2027</span>
+    <h2>Confirma tu asistencia</h2>
+    <div class="pass" id="passbox">
+      <p class="who" id="inv">Hemos reservado en tu honor</p>
+      <div class="n" id="pases">2</div>
+      <p id="plbl">lugares</p>
+      <span class="adults">NO NIÑOS</span>
+    </div>
+    <form id="f">
+      <label>Tu nombre<input id="nom" required autocomplete="name" placeholder="Nombre y apellido"></label>
+      <div class="opts" role="radiogroup" aria-label="¿Asistirás?">
+        <label><input type="radio" name="va" value="si" checked><span>¡Ahí estaré!<small>Con gusto</small></span></label>
+        <label><input type="radio" name="va" value="no"><span>No podré<small>Lo siento</small></span></label>
+      </div>
+      <label id="numwrap">Número de asistentes<select id="num"></select></label>
+      <label>Mensaje para los novios (opcional)<textarea id="txt" rows="3"></textarea></label>
+      <button class="btn" type="submit">Enviar confirmación por WhatsApp</button>
+      <p class="msg" id="msg" aria-live="polite"></p>
+      <p class="alt">¿Prefieres llamar o mandar mensaje? 993 432 5040</p>
+    </form>
+  </div>
+</section>
+
+<style>
+.end{position:relative;text-align:center;color:#fff;padding:120px 0;background:url(img/balcon2.jpg) center 30%/cover}
+.end::before{content:"";position:absolute;inset:0;background:rgba(24,17,7,.6)}
+.end .wrap{position:relative}
+.end p{font:italic 500 clamp(24px,4vw,34px)/1.35 "Cormorant Garamond",serif;max-width:20em;margin:0 auto}
+.end .sig{font:400 60px/1 "Pinyon Script",cursive;color:var(--sun);margin:28px 0 6px}
+.end small{font-size:15px;letter-spacing:.2em}
+</style>
+<footer class="end">
+  <div class="wrap">
+    <p>Será un honor compartir contigo el comienzo de nuestra vida juntos.</p>
+    <div class="sig">Con amor · K &amp; M</div>
+    <small>KARLA &amp; MOISÉS · 21.03.2027</small>
+  </div>
+</footer>
+
+<script src="invitados.js"></script>
+<script>
+{
+// ====== Datos fáciles de editar ======
+const FECHA = new Date(2027, 2, 21, 18, 0, 0);   // 21 de marzo de 2027, 6:00 p. m.
+const WHATSAPP = "529934325040";
+const PASES_SIN_CODIGO = 2;                        // si alguien abre el link sin código
+const ITINERARIO = [["6:00 p. m.","Ceremonia religiosa"],["7:30 p. m.","Brindis y cóctel"],["7:30 p. m.","Recepción"],["9:00 p. m.","Entrada de los novios"]];
+const FOTOS = [["balcon2","","Karla en el balcón y Moisés a su lado"],["auto2","","Los novios en el auto clásico"],["manos","","Manos con anillo entre girasoles"],["auto","","Junto al auto clásico"],["banca","","Los novios en una banca rústica"],["arco","","Abrazados bajo el arco"],["balcon","","Frente a la puerta de madera"],["byn","","Retrato en blanco y negro en el auto"]];
+// =====================================
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// girasol decorativo
+const petals = Array.from({length:16}, (_, i) => `<ellipse rx="7" ry="20" cy="-26" fill="#f2b705" transform="rotate(${i*22.5})"/>`).join("");
+document.querySelectorAll(".sf").forEach(s => s.innerHTML = petals + `<circle r="16" fill="#5a3a12"/><circle r="10" fill="#3b2508"/>`);
+
+// sobre / sello
+const cover = $("cover");
+$("seal").onclick = () => { cover.classList.add("open"); document.body.classList.remove("locked"); document.body.classList.add("opened"); };
+
+// cuenta regresiva
+const pad = n => String(n).padStart(2,"0");
+const tick = () => {
+  const s = Math.max(0, Math.floor((FECHA - new Date())/1000));
+  $("d").textContent = Math.floor(s/86400);
+  $("h").textContent = pad(Math.floor(s%86400/3600));
+  $("m").textContent = pad(Math.floor(s%3600/60));
+  $("s").textContent = pad(s%60);
+};
+tick(); setInterval(tick, 1000);
+
+$("steps").innerHTML = ITINERARIO.map(([t,a]) => `<li><time>${t}</time><span>${a}</span></li>`).join("");
+
+// galería + visor
+$("mos").innerHTML = FOTOS.map(([f,c,a], i) => `<button class="${c}" data-i="${i}" aria-label="Ampliar: ${a}"><img src="img/${f}.jpg" alt="${a}" loading="lazy" width="${/balcon2|auto2|banca|arco/.test(f)?2:3}" height="${/balcon2|auto2|banca|arco/.test(f)?3:2}"></button>`).join("");
+let cur = 0;
+const lb = $("lb"), lbimg = $("lbimg");
+const show = i => { cur = (i + FOTOS.length) % FOTOS.length; lbimg.src = `img/${FOTOS[cur][0]}.jpg`; lbimg.alt = FOTOS[cur][2]; };
+$("mos").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; show(+b.dataset.i); lb.classList.add("on"); $("lbx").focus(); });
+$("lbx").onclick = () => lb.classList.remove("on");
+$("lbp").onclick = () => show(cur - 1);
+$("lbn").onclick = () => show(cur + 1);
+lb.addEventListener("click", e => { if (e.target === lb) lb.classList.remove("on"); });
+document.addEventListener("keydown", e => {
+  if (!lb.classList.contains("on")) return;
+  if (e.key === "Escape") lb.classList.remove("on");
+  if (e.key === "ArrowRight") show(cur + 1);
+  if (e.key === "ArrowLeft") show(cur - 1);
+});
+
+// pase personalizado por código: ?i=fp3k8
+let code = "", guest = null;
+try { code = (new URLSearchParams(location.search).get("i") || "").trim().toLowerCase(); } catch {}
+try { guest = (window.INVITADOS || {})[code] || null; } catch {}
+const pases = guest ? guest[1] : PASES_SIN_CODIGO;
+if (guest) {
+  $("inv").textContent = `${guest[0]}, hemos reservado en su honor`;
+  $("pases").textContent = pases;
+  $("plbl").textContent = pases === 1 ? "lugar" : "lugares";
+  $("nom").value = guest[0];
+} else {
+  $("passbox").style.display = "none";
+}
+$("num").innerHTML = Array.from({length:pases}, (_, i) => `<option>${i+1}</option>`).join("");
+$("num").value = pases;
+
+document.querySelectorAll('input[name=va]').forEach(r => r.addEventListener("change", () => {
+  $("numwrap").style.display = document.querySelector('input[name=va]:checked').value === "si" ? "" : "none";
+}));
+
+$("f").addEventListener("submit", e => {
+  e.preventDefault();
+  const nom = $("nom").value.trim();
+  const va = document.querySelector('input[name=va]:checked').value === "si";
+  const txt = $("txt").value.trim();
+  let m = va ? `¡Hola, Karla y Moisés! Soy ${nom} y confirmo mi asistencia a su boda el 21 de marzo. Asistiremos ${$("num").value} persona(s).`
+             : `¡Hola, Karla y Moisés! Soy ${nom}. Lo siento mucho, no podré asistir a su boda, pero les deseo lo mejor.`;
+  if (txt) m += `\n\n${txt}`;
+  if (guest) m += `\n\n(Invitación: ${guest[0]} · código ${code})`;
+  const a = document.createElement("a");
+  a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(m)}`;
+  a.target = "_blank"; a.rel = "noopener";
+  a.textContent = "Abrir WhatsApp para enviar tu confirmación";
+  $("msg").replaceChildren(a);
+  a.click();
+});
+// transiciones al hacer scroll
+const sel = ".verse .sf, .verse blockquote, .verse cite, .verse p, .yes .tx > *, .fam .kick, .fam h2, .names > *, .par > div, .when .kick, .when h2, .ticket, .steps li, #momentos .kick, #momentos h2, .mos button, .dress .wrap > *, .sw div, .gift .wrap > *, .rsvp .kick, .rsvp h2, .pass, form > *, .end .wrap > *";
+const zoom = ".yes > img";
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("vis"); io.unobserve(e.target); } }), {threshold:.15, rootMargin:"0px 0px -40px 0px"});
+document.querySelectorAll(zoom).forEach(el => { el.classList.add("rv","zm"); el.style.transitionDuration = "1.6s"; io.observe(el); });
+document.querySelectorAll(sel).forEach(el => {
+  el.classList.add("rv");
+  const i = [...el.parentElement.children].indexOf(el);
+  el.style.transitionDelay = Math.min(i, 6) * 0.12 + "s";
+  io.observe(el);
+});
+}
+</script>
+</body>
+</html>

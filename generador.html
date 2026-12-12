@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generador de invitaciones</title>
+<meta name="claude:search" content="Herramienta para generar invitaciones de boda personalizadas. Pegas la lista de invitados con su número de pases y crea un código por invitado, el archivo invitados.js y un link para mandar a cada quien por WhatsApp. Estilo café y amarillo girasol.">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sun:#f2b705;--bg:light-dark(#f6efe1,#17110a);--card:light-dark(#fffaf0,#211a10);--ink:light-dark(#2e2311,#f3e9d2);--soft:light-dark(#76654a,#c4b28c);--line:light-dark(#e3d4b2,#3a2e1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Josefin Sans",system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:28px 16px 60px}
+h1{font:400 clamp(40px,7vw,56px)/1.05 "Pinyon Script",cursive;margin:0;color:light-dark(#8a5a2b,#d9a463)}
+.lead{color:var(--soft);margin:6px 0 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px}
+h2{font-size:17px;font-weight:600;margin:0 0 12px}
+label{display:grid;gap:6px;font-size:15px;margin-bottom:14px}
+label small{color:var(--soft);font-size:13px}
+input,textarea{font:16px "Josefin Sans",sans-serif;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:light-dark(#fff,#17110a);color:var(--ink);width:100%}
+textarea{resize:vertical}
+button,.wa{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:600 14px "Josefin Sans",sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.pri{background:var(--sun);border-color:var(--sun);color:#2e2311}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.stats div{background:light-dark(#f6efe1,#17110a);border-radius:12px;padding:10px 16px}
+.stats b{display:block;font-size:26px;line-height:1.1}
+.stats span{font-size:13px;color:var(--soft)}
+pre{background:#1f170b;color:#f3e9d2;border-radius:12px;padding:14px;overflow-x:auto;font-size:13px;max-height:260px;margin:0 0 10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.row .n{font-weight:600}
+.row .l{font-size:13px;color:var(--soft);overflow-wrap:anywhere}
+.row .act{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.wa{background:#1f170b;color:#f3e9d2;border-color:#1f170b}
+@media(max-width:560px){.row{grid-template-columns:1fr}.row .act{justify-content:flex-start}}
+.err{color:#b3261e;font-size:14px;margin:0}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Generador de invitaciones</h1>
+  <p class="lead">Pega la lista de invitados, copia el archivo <b>invitados.js</b> a tu repositorio y manda a cada quien su link.</p>
+
+  <div class="grid">
+    <section class="card">
+      <h2>1. Datos</h2>
+      <label>Link de la invitación en GitHub Pages
+        <input id="base" value="https://TU-USUARIO.github.io/boda-karla-moises/">
+      </label>
+      <label>Invitados <small>Uno por línea: nombre, pases</small>
+        <textarea id="list" rows="9">Familia Pérez, 4
+Tía Lupe, 2
+Jorge Ramírez, 1</textarea>
+      </label>
+      <label>Mensaje de WhatsApp <small>Usa {nombre}, {pases} y {link}</small>
+        <textarea id="tpl" rows="4">Hola, {nombre}. Con mucho cariño te compartimos la invitación a la boda de Karla y Moisés. Hemos reservado {pases} lugar(es) para ti: {link}</textarea>
+      </label>
+      <p class="err" id="err" aria-live="polite"></p>
+    </section>
+
+    <section class="card">
+      <h2>2. Archivo invitados.js</h2>
+      <div class="stats">
+        <div><b id="sg">0</b><span>invitaciones</span></div>
+        <div><b id="sp">0</b><span>personas en total</span></div>
+      </div>
+      <pre id="js"></pre>
+      <div class="toolbar">
+        <button class="pri" id="cpjs">Copiar invitados.js</button>
+        <button id="cpall">Copiar todos los links</button>
+      </div>
+      <p class="lead" style="margin:8px 0 0;font-size:14px">Reemplaza todo el contenido de <b>invitados.js</b> en tu repo con esto. Los códigos salen del nombre, así que no cambian aunque vuelvas a generar la lista.</p>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>3. Links para enviar</h2>
+    <div id="rows"></div>
+  </section>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEYS = ["base","list","tpl"];
+try { KEYS.forEach(k => { const v = localStorage.getItem("gen_" + k); if (v !== null) $(k).value = v; }); } catch {}
+
+const hash = str => {
+  let h = 2166136261;
+  for (const ch of str) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; }
+  return h;
+};
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+const makeCode = (name, used) => {
+  let n = 0, c;
+  do { c = hash(norm(name) + (n ? "#" + n : "")).toString(36).padStart(5, "0").slice(-5); n++; } while (used.has(c));
+  used.add(c); return c;
+};
+
+let guests = [];
+const render = () => {
+  try { KEYS.forEach(k => localStorage.setItem("gen_" + k, $(k).value)); } catch {}
+  const used = new Set(), bad = [];
+  guests = [];
+  $("list").value.split("\n").forEach((line, i) => {
+    if (!line.trim()) return;
+    const m = line.match(/^(.*?)[,;\t]\s*(\d+)\s*$/);
+    if (!m || !m[1].trim()) { bad.push(i + 1); return; }
+    const name = m[1].trim(), p = Math.max(1, Math.min(30, +m[2]));
+    guests.push({ name, p, code: makeCode(name, used) });
+  });
+  $("err").textContent = bad.length ? `Revisa la línea ${bad.join(", ")}: escribe nombre, pases (por ejemplo: Tía Lupe, 2).` : "";
+  let base = $("base").value.trim();
+  if (base && !/[/?=]$/.test(base) && !/\.html$/.test(base)) base += "/";
+  guests.forEach(g => g.link = `${base}?i=${g.code}`);
+
+  $("sg").textContent = guests.length;
+  $("sp").textContent = guests.reduce((a, g) => a + g.p, 0);
+  $("js").textContent = `// Lista de invitados: "código": ["Nombre que se muestra", pases]\n// Generada con generador.html\nwindow.INVITADOS = {\n${guests.map(g => `  "${g.code}": [${JSON.stringify(g.name)}, ${g.p}]`).join(",\n")}\n};\n`;
+
+  $("rows").innerHTML = guests.length ? guests.map((g, i) => {
+    const msg = $("tpl").value.replaceAll("{nombre}", g.name).replaceAll("{pases}", g.p).replaceAll("{link}", g.link);
+    return `<div class="row"><div><div class="n">${esc(g.name)} · ${g.p} ${g.p === 1 ? "pase" : "pases"}</div><div class="l">${esc(g.link)}</div></div>
+      <div class="act"><button data-cp="${i}">Copiar link</button><a class="wa" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Enviar por WhatsApp</a></div></div>`;
+  }).join("") : `<p class="lead" style="margin:0">Escribe al menos un invitado para ver sus links.</p>`;
+};
+
+const copy = async (btn, text, label) => {
+  try { await navigator.clipboard.writeText(text); btn.textContent = "¡Copiado!"; }
+  catch { btn.textContent = "No se pudo copiar"; }
+  setTimeout(() => btn.textContent = label, 1600);
+};
+$("cpjs").onclick = e => copy(e.currentTarget, $("js").textContent, "Copiar invitados.js");
+$("cpall").onclick = e => copy(e.currentTarget, guests.map(g => `${g.name} (${g.p}): ${g.link}`).join("\n"), "Copiar todos los links");
+$("rows").addEventListener("click", e => { const b = e.target.closest("[data-cp]"); if (b) copy(b, guests[+b.dataset.cp].link, "Copiar link"); });
+KEYS.forEach(k => $(k).addEventListener("input", render));
+render();
+}
+</script>
+</body>
+</html>
