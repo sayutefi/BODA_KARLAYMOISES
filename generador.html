@@ -70,7 +70,13 @@ details{margin-top:4px}summary{cursor:pointer;font-weight:600;min-height:44px;di
 
   <div id="app" hidden>
     <section class="card">
-      <h2>Agregar invitado</h2>
+      <h2>Links por pase</h2>
+      <p class="lead" style="margin:-6px 0 6px;font-size:15px">Manda a cada invitado el link según cuántos lugares le reservaste. Él escribe su nombre al confirmar.</p>
+      <div id="paseRows"></div>
+    </section>
+
+    <section class="card">
+      <h2>Agregar invitado con link personal <small style="color:var(--soft);font-weight:400">(opcional)</small></h2>
       <form class="add" id="addForm">
         <label>Nombre o familia<input id="nombre" required maxlength="120" placeholder="Familia Pérez"></label>
         <label>Pases<input id="pases" type="number" min="1" max="30" value="2" required></label>
@@ -179,7 +185,22 @@ const estado = g => !g.confirmacion ? "pen" : g.confirmacion.asiste ? "ok" : "no
 const linkDe = g => { let b = $("base").value.trim(); if (b && !/[/=]$/.test(b) && !/\.html$/.test(b)) b += "/"; return `${b}?i=${g.codigo}`; };
 const fecha = iso => { try { return new Date(iso).toLocaleDateString("es-MX", { day: "numeric", month: "short" }); } catch { return ""; } };
 
+const LINKS_PASE = { "mvxx8": 1, "u43bp": 2, "r4sh7": 3, "28agp": 4, "z9xhd": 5 };
+const linkPase = c => { let b = $("base").value.trim(); if (b && !/[/=]$/.test(b) && !/\.html$/.test(b)) b += "/"; return `${b}?p=${c}`; };
+const renderPases = () => {
+  $("paseRows").innerHTML = Object.entries(LINKS_PASE).map(([c, n]) => {
+    const msg = $("tpl").value.replaceAll("{nombre}", "").replace(/^Hola, \.\s*/, "Hola. ").replaceAll("{pases}", n).replaceAll("{link}", linkPase(c));
+    return `<div class="row"><div><div class="n">${n} ${n === 1 ? "pase" : "pases"}</div><div class="l">${esc(linkPase(c))}</div></div>
+      <div class="act"><button data-cpp="${c}">Copiar link</button><a class="wa" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">WhatsApp</a></div></div>`;
+  }).join("");
+};
+$("paseRows").addEventListener("click", async e => {
+  const b = e.target.closest("[data-cpp]"); if (!b) return;
+  try { await navigator.clipboard.writeText(linkPase(b.dataset.cpp)); b.textContent = "¡Copiado!"; } catch { b.textContent = "No se pudo"; }
+  setTimeout(() => b.textContent = "Copiar link", 1500);
+});
 const render = () => {
+  renderPases();
   const inv = data.invitados;
   $("sInv").textContent = inv.length;
   $("sPer").textContent = inv.reduce((a, g) => a + g.pases, 0);
@@ -205,8 +226,11 @@ const render = () => {
       </div></div>`;
   }).join("") : `<p class="empty">${inv.length ? "No hay invitados en este filtro." : "Agrega tu primer invitado arriba."}</p>`;
 
-  $("extra").innerHTML = data.sinCodigo.length ? `<h2 style="margin-top:22px">Confirmaron sin link personal</h2>` + data.sinCodigo.map(c =>
-    `<div class="row"><div><div class="n">${esc(c.nombre)} <span class="badge ${c.asiste ? "b-ok" : "b-no"}">${c.asiste ? `Confirmó · ${c.personas}` : "No asistirá"}</span></div>${c.mensaje ? `<div class="m">“${esc(c.mensaje)}”</div>` : ""}</div></div>`).join("") : "";
+  $("extra").innerHTML = data.sinCodigo.length ? `<h2 style="margin-top:22px">Confirmaciones por pase (${data.sinCodigo.length})</h2>` + data.sinCodigo.slice().reverse().map(c => {
+    const mm = String(c.mensaje || "").match(/^\[Pase de (\d+)\]\s*(.*)$/s);
+    const pase = mm ? mm[1] : "", texto = mm ? mm[2] : c.mensaje;
+    return `<div class="row"><div><div class="n">${esc(c.nombre)}${pase ? ` · pase de ${pase}` : ""} <span class="badge ${c.asiste ? "b-ok" : "b-no"}">${c.asiste ? `Confirmó · ${c.personas} · ${fecha(c.fecha)}` : "No asistirá"}</span></div>${texto ? `<div class="m">“${esc(texto)}”</div>` : ""}</div></div>`;
+  }).join("") : "";
 };
 
 document.querySelectorAll(".chip").forEach(b => b.onclick = () => {

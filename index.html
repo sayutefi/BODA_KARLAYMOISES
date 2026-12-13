@@ -392,6 +392,8 @@ input,select,textarea{font:16px "Josefin Sans",sans-serif;padding:12px 14px;bord
 // ====== Datos fáciles de editar ======
 const FECHA = new Date(2027, 2, 21, 17, 30, 0);  // 21 de marzo de 2027, 5:30 p. m.
 const WHATSAPP = "529224443676";
+// Links por número de pases: ?p=código
+const LINKS_PASE = { "mvxx8": 1, "u43bp": 2, "r4sh7": 3, "28agp": 4, "z9xhd": 5 };
 const PASES_SIN_CODIGO = 2;                          // si alguien abre el link sin código
 const ITINERARIO = [["5:30 p. m.","Recepción"],["6:00 p. m.","Ceremonia religiosa"],["8:30 p. m.","Entrada de los novios"]];
 const FOTOS = [["balcon2","","Moisés y Karla en el balcón"],["auto2","","Los novios en el auto clásico"],["manos","","Manos con anillo entre girasoles"],["auto","","Junto al auto clásico"],["banca","","Los novios en una banca rústica"],["arco","","Abrazados bajo el arco"],["balcon","","Frente a la puerta de madera"],["byn","","Retrato en blanco y negro en el auto"]];
@@ -498,7 +500,15 @@ document.addEventListener("keydown", e => {
 // ====== Invitado personalizado (?i=codigo) y confirmaciones ======
 const API = (window.API_URL || "").trim();
 let code = "", guest = null;
-try { code = (new URLSearchParams(location.search).get("i") || "").trim().toLowerCase(); } catch {}
+let pase = 0;
+try {
+  const q = new URLSearchParams(location.search);
+  code = (q.get("i") || "").trim().toLowerCase();
+  pase = LINKS_PASE[(q.get("p") || "").trim().toLowerCase()] || 0;
+} catch {}
+const MEM = "boda_mk_confirmacion";
+const recordar = d => { try { localStorage.setItem(MEM, JSON.stringify(d)); } catch {} };
+const recordado = () => { try { return JSON.parse(localStorage.getItem(MEM) || "null"); } catch { return null; } };
 
 const setPases = n => {
   $("num").innerHTML = Array.from({length:n}, (_, i) => `<option>${i+1}</option>`).join("");
@@ -528,6 +538,17 @@ $("change").onclick = () => { $("done").hidden = true; $("f").hidden = false; $(
 
 $("passbox").style.display = "none";
 setPases(PASES_SIN_CODIGO);
+if (!code && pase) {
+  $("passbox").style.display = "";
+  $("inv").textContent = "Hemos reservado en tu honor";
+  $("pases").textContent = pase;
+  $("plbl").textContent = pase === 1 ? "lugar" : "lugares";
+  setPases(pase);
+}
+if (!code) {
+  const r = recordado();
+  if (r) { $("nom").value = r.nombre; showDone(r.nombre, r.asiste, r.personas, true); }
+}
 if (code) {
   $("passbox").style.display = "";
   $("inv").textContent = "Cargando tu pase…";
@@ -562,6 +583,7 @@ const abrirWhatsApp = () => {
                    : `¡Hola, Moisés y Karla! Soy ${d.nombre}. Lo siento mucho, no podré asistir a su boda, pero les deseo lo mejor.`;
   if (d.mensaje) m += `\n\n${d.mensaje}`;
   if (guest) m += `\n\n(Invitación: ${guest.nombre} · código ${code})`;
+  else if (pase) m += `\n\n(Pase de ${pase} ${pase === 1 ? "lugar" : "lugares"})`;
   const a = document.createElement("a");
   a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(m)}`;
   a.target = "_blank"; a.rel = "noopener";
@@ -577,9 +599,12 @@ $("f").addEventListener("submit", async e => {
   const btn = $("send");
   btn.disabled = true; btn.textContent = "Guardando…"; $("msg").textContent = "";
   try {
-    const r = await fetch(API, { method: "POST", body: JSON.stringify({ action: "confirm", codigo: guest ? code : "", ...d }) });
+    const envio = { action: "confirm", codigo: guest ? code : "", ...d };
+    if (!guest && pase) envio.mensaje = `[Pase de ${pase}]` + (d.mensaje ? " " + d.mensaje : "");
+    const r = await fetch(API, { method: "POST", body: JSON.stringify(envio) });
     const res = await r.json();
     if (!res.ok) throw new Error(res.error);
+    if (!guest) recordar({ nombre: res.nombre, asiste: res.asiste, personas: res.personas });
     showDone(res.nombre, res.asiste, res.personas, false);
   } catch (err) {
     $("msg").innerHTML = '<span class="err2">No se pudo guardar tu confirmación. Inténtalo de nuevo o avísanos por WhatsApp.</span>';
