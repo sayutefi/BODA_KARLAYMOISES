@@ -47,7 +47,8 @@ body.opened .hero .in>*:nth-child(2){transition-delay:.25s}body.opened .hero .in
 .cover .nm{font:400 clamp(44px,10vw,72px)/1.1 "Pinyon Script",cursive;margin:10px 0 28px;color:#f3e9d2}
 .seal{width:132px;height:132px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#ffd34d,#e09a00 55%,#a86d00);box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 -6px 14px rgba(0,0,0,.25),inset 0 4px 10px rgba(255,255,255,.35);color:#3a2706;font:400 44px/1 "Pinyon Script",cursive;display:grid;place-items:center;margin:0 auto;animation:pulse 2.4s ease-in-out infinite}
 .seal{position:relative;padding:0;-webkit-appearance:none;appearance:none}
-.seal span{position:absolute;inset:14px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px dashed rgba(58,39,6,.45);font-size:30px;line-height:1;padding-top:4px;white-space:nowrap}
+.seal span{position:absolute;inset:14px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px dashed rgba(58,39,6,.45);font-size:30px;line-height:1;white-space:nowrap}
+.seal .mk{font-weight:400;display:block}
 @keyframes pulse{50%{transform:scale(1.06)}}
 .cover small{display:block;margin-top:22px;font-size:15px;opacity:.85}
 .cover.open{opacity:0;visibility:hidden}
@@ -56,7 +57,7 @@ body.opened .hero .in>*:nth-child(2){transition-delay:.25s}body.opened .hero .in
   <div class="in">
     <p>ESTÁS INVITADO A LA BODA DE</p>
     <div class="nm">Moisés &amp; Karla</div>
-    <button class="seal" id="seal" aria-label="Abrir la invitación"><span>M&amp;K</span></button>
+    <button class="seal" id="seal" aria-label="Abrir la invitación"><span><b class="mk">M&amp;K</b></span></button>
     <small>Toca el sello para abrir</small>
   </div>
 </div>
@@ -387,6 +388,20 @@ const cover = $("cover");
 try { history.scrollRestoration = "manual"; } catch {}
 window.scrollTo(0, 0);
 addEventListener("load", () => window.scrollTo(0, 0));
+// centrar ópticamente las letras del sello (la cursiva tiene adornos que la cargan a un lado)
+const centerMK = () => {
+  try {
+    const el = document.querySelector(".seal .mk"), cs = getComputedStyle(el);
+    const ctx = document.createElement("canvas").getContext("2d");
+    ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const m = ctx.measureText(el.textContent);
+    const dx = m.width / 2 - (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2;
+    const dy = ((m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) - (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent)) / 2;
+    el.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+  } catch {}
+};
+centerMK();
+if (document.fonts) document.fonts.ready.then(centerMK);
 $("seal").onclick = () => { window.scrollTo({ top: 0, behavior: "instant" }); cover.classList.add("open"); document.body.classList.remove("locked"); document.body.classList.add("opened"); };
 
 // cuenta regresiva
