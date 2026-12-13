@@ -225,11 +225,11 @@ body.opened .hero .in>*:nth-child(2){transition-delay:.25s}body.opened .hero .in
 .sw div{display:grid;justify-items:center;gap:8px;font-size:14px}
 @media(max-width:480px){.sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:360px;margin-inline:auto}.sw div{font-size:13px;text-align:center;line-height:1.2}.sw i{width:50px!important;height:50px!important}}
 .dress .thanks{font:italic 500 clamp(21px,3vw,24px)/1.4 "Cormorant Garamond",serif;color:var(--ink);max-width:26em;margin:40px auto 0}
-.adults{max-width:520px;margin:30px auto 0;border:1px solid var(--line);border-radius:20px;padding:26px 22px;background:var(--cream)}
-.adults .ex{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#b3171c;color:#fff;font-weight:600;font-size:20px;letter-spacing:2px;padding-left:2px;margin:0 auto 12px}
-.adults p{margin:0 auto;color:var(--ink);font-size:17px}
-.adults .hope{font:italic 500 21px "Cormorant Garamond",serif;margin-top:8px;color:var(--wood)}
-.adults .pill{display:inline-block;margin-top:16px;padding:9px 20px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:600;font-size:14px;letter-spacing:.24em}
+.kids{max-width:520px;margin:30px auto 0;border:1px solid var(--line);border-radius:20px;padding:26px 22px;background:var(--cream)}
+.kids .ex{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#b3171c;color:#fff;font-weight:600;font-size:20px;letter-spacing:2px;padding-left:2px;margin:0 auto 12px}
+.kids p{margin:0 auto;color:var(--ink);font-size:17px}
+.kids .hope{font:italic 500 21px "Cormorant Garamond",serif;margin-top:8px;color:var(--wood)}
+.kids .pill{display:inline-block;margin-top:16px;padding:9px 20px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:600;font-size:14px;letter-spacing:.24em}
 .sw i{width:64px;height:64px;border-radius:50%;border:3px solid var(--paper);box-shadow:0 0 0 1px var(--line)}
 .sw .no i{background:#fff;position:relative;overflow:hidden}
 .sw .no i::after{content:"";position:absolute;left:-10%;top:50%;width:120%;height:2px;background:#b3261e;transform:rotate(-45deg)}
@@ -247,7 +247,7 @@ body.opened .hero .in>*:nth-child(2){transition-delay:.25s}body.opened .hero .in
       <div><i style="background:#f2b705"></i>Amarillo</div>
     </div>
     <p class="thanks">Gracias por ayudarnos a crear la atmósfera que soñamos para este día tan especial.</p>
-    <div class="adults">
+    <div class="kids">
       <span class="ex" aria-hidden="true">!!</span>
       <p>Adoramos a tus pequeños; sin embargo, este evento está destinado solo para adultos.</p>
       <p class="hope">¡Esperamos tu comprensión!</p>
@@ -307,6 +307,8 @@ input,select,textarea{font:16px "Josefin Sans",sans-serif;padding:12px 14px;bord
 .opts span small{display:block;font-size:13px;opacity:.75}
 .opts input:checked+span{background:var(--sun);color:#2e2311;border-color:var(--sun)}
 .opts input:focus-visible+span{outline:3px solid var(--sun);outline-offset:3px}
+.numfix{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;padding:12px 14px;border-radius:12px;border:1px solid rgba(242,183,5,.5);background:rgba(242,183,5,.1);color:#fff;font-size:17px;font-weight:600}
+.numfix small{font-weight:400;font-size:13px;color:#cdbb95}
 .msg{text-align:center;font-size:15px;min-height:1.5em;color:#cdbb95;margin:0}
 .msg a{color:var(--sun)}
 .btn.ghost{background:none;border:1px solid rgba(242,183,5,.6);color:#f3e9d2}
@@ -341,7 +343,7 @@ input,select,textarea{font:16px "Josefin Sans",sans-serif;padding:12px 14px;bord
         <label><input type="radio" name="va" value="si" checked><span>¡Ahí estaré!<small>Con gusto</small></span></label>
         <label><input type="radio" name="va" value="no"><span>No podré<small>Lo siento</small></span></label>
       </div>
-      <label id="numwrap">Número de asistentes<select id="num"></select></label>
+      <label id="numwrap">Número de asistentes<select id="num"></select><span class="numfix" id="numfix" hidden></span></label>
       <label>Mensaje para los novios (opcional)<textarea id="txt" rows="3"></textarea></label>
       <button class="btn" type="submit" id="send">Confirmar asistencia</button>
       <button class="btn ghost" type="button" id="wa">Avisar también por WhatsApp</button>
@@ -539,11 +541,10 @@ $("change").onclick = () => { $("done").hidden = true; $("f").hidden = false; $(
 $("passbox").style.display = "none";
 setPases(PASES_SIN_CODIGO);
 if (!code && pase) {
-  $("passbox").style.display = "";
-  $("inv").textContent = "Hemos reservado en tu honor";
-  $("pases").textContent = pase;
-  $("plbl").textContent = pase === 1 ? "lugar" : "lugares";
   setPases(pase);
+  $("num").hidden = true;
+  $("numfix").hidden = false;
+  $("numfix").innerHTML = `<span>${pase} ${pase === 1 ? "persona" : "personas"}</span><small>según tu pase</small>`;
 }
 if (!code) {
   const r = recordado();
