@@ -49,7 +49,8 @@ body.opened .hero .in>*:nth-child(2){transition-delay:.25s}body.opened .hero .in
 .seal{width:132px;height:132px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#ffd34d,#e09a00 55%,#a86d00);box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 -6px 14px rgba(0,0,0,.25),inset 0 4px 10px rgba(255,255,255,.35);color:#3a2706;font:400 44px/1 "Pinyon Script",cursive;display:grid;place-items:center;margin:0 auto;animation:pulse 2.4s ease-in-out infinite}
 .seal{position:relative;padding:0;-webkit-appearance:none;appearance:none}
 .seal span{position:absolute;inset:14px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px dashed rgba(58,39,6,.45);font-size:30px;line-height:1;white-space:nowrap}
-.seal .mk{font-weight:400;display:block}
+.seal .mk{font-weight:400;display:block;opacity:0;transition:opacity .5s ease}
+.seal .mk.ready{opacity:1}
 @keyframes pulse{50%{transform:scale(1.06)}}
 .cover small{display:block;margin-top:22px;font-size:15px;opacity:.85}
 .cover.open{opacity:0;visibility:hidden}
@@ -373,8 +374,6 @@ input,select,textarea{font:16px "Josefin Sans",sans-serif;padding:12px 14px;bord
 .flor:active{transform:scale(.92)}
 .flor svg{width:100%;height:100%;display:block}
 .flor .pet{transform-origin:50% 50%}
-.flor.on .pet{animation:girar 10s linear infinite}
-@keyframes girar{to{transform:rotate(360deg)}}
 .flor .ic{fill:#f3e9d2}
 .flor .pa{display:none}.flor.on .pa{display:inline}.flor.on .pl{display:none}
 </style>
@@ -422,8 +421,15 @@ const centerMK = () => {
     el.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
   } catch {}
 };
-centerMK();
-if (document.fonts) document.fonts.ready.then(centerMK);
+{
+  const mk = document.querySelector(".seal .mk");
+  let listo = false;
+  const mostrar = () => { if (listo) return; listo = true; centerMK(); mk.classList.add("ready"); };
+  try {
+    document.fonts.load('400 30px "Pinyon Script"').then(f => { if (f.length) mostrar(); else document.fonts.ready.then(mostrar); }, mostrar);
+  } catch { mostrar(); }
+  setTimeout(mostrar, 2500);
+}
 // música con botón de girasol
 const song = $("song"), flor = $("flor");
 $("pet").innerHTML = Array.from({length:16}, (_, i) => `<ellipse rx="7.5" ry="20" cy="-27" fill="${i % 2 ? "#e09a00" : "#f2b705"}" transform="rotate(${i*22.5})"/>`).join("");
