@@ -345,7 +345,7 @@ input,select,textarea{font:16px "Josefin Sans",sans-serif;padding:12px 14px;bord
       <button class="btn" type="submit" id="send">Confirmar asistencia</button>
       <button class="btn ghost" type="button" id="wa">Avisar también por WhatsApp</button>
       <p class="msg" id="msg" aria-live="polite"></p>
-      <p class="alt">¿Prefieres llamar o mandar mensaje? <a href="tel:+529934325040">993 432 5040</a></p>
+      <p class="alt">¿Prefieres llamar o mandar mensaje? <a href="tel:+529224443676">922 444 3676</a></p>
     </form>
   </div>
 </section>
@@ -367,13 +367,32 @@ input,select,textarea{font:16px "Josefin Sans",sans-serif;padding:12px 14px;bord
   </div>
 </footer>
 
+<audio id="song" src="audio/cancion.mp3" loop preload="none"></audio>
+<style>
+.flor{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;width:62px;height:62px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;-webkit-appearance:none;appearance:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45));transition:transform .3s}
+.flor:active{transform:scale(.92)}
+.flor svg{width:100%;height:100%;display:block}
+.flor .pet{transform-origin:50% 50%}
+.flor.on .pet{animation:girar 10s linear infinite}
+@keyframes girar{to{transform:rotate(360deg)}}
+.flor .ic{fill:#f3e9d2}
+.flor .pa{display:none}.flor.on .pa{display:inline}.flor.on .pl{display:none}
+</style>
+<button class="flor" id="flor" type="button" aria-label="Reproducir música" hidden>
+  <svg viewBox="-50 -50 100 100" aria-hidden="true">
+    <g class="pet" id="pet"></g>
+    <circle r="17" fill="#5a3a12"/><circle r="12.5" fill="#3b2508"/>
+    <g class="ic pa"><rect x="-6" y="-7" width="4" height="14" rx="1"/><rect x="2" y="-7" width="4" height="14" rx="1"/></g>
+    <path class="ic pl" d="M-4 -7.5 L7 0 L-4 7.5 Z"/>
+  </svg>
+</button>
 <script src="config.js"></script>
 <script src="invitados.js"></script>
 <script>
 {
 // ====== Datos fáciles de editar ======
 const FECHA = new Date(2027, 2, 21, 17, 30, 0);  // 21 de marzo de 2027, 5:30 p. m.
-const WHATSAPP = "529934325040";
+const WHATSAPP = "529224443676";
 const PASES_SIN_CODIGO = 2;                          // si alguien abre el link sin código
 const ITINERARIO = [["5:30 p. m.","Recepción"],["6:00 p. m.","Ceremonia religiosa"],["8:30 p. m.","Entrada de los novios"]];
 const FOTOS = [["balcon2","","Moisés y Karla en el balcón"],["auto2","","Los novios en el auto clásico"],["manos","","Manos con anillo entre girasoles"],["auto","","Junto al auto clásico"],["banca","","Los novios en una banca rústica"],["arco","","Abrazados bajo el arco"],["balcon","","Frente a la puerta de madera"],["byn","","Retrato en blanco y negro en el auto"]];
@@ -405,7 +424,24 @@ const centerMK = () => {
 };
 centerMK();
 if (document.fonts) document.fonts.ready.then(centerMK);
-$("seal").onclick = () => { window.scrollTo({ top: 0, behavior: "instant" }); cover.classList.add("open"); document.body.classList.remove("locked"); document.body.classList.add("opened"); };
+// música con botón de girasol
+const song = $("song"), flor = $("flor");
+$("pet").innerHTML = Array.from({length:16}, (_, i) => `<ellipse rx="7.5" ry="20" cy="-27" fill="${i % 2 ? "#e09a00" : "#f2b705"}" transform="rotate(${i*22.5})"/>`).join("");
+let quiereMusica = false;
+const pintarFlor = () => {
+  const on = !song.paused;
+  flor.classList.toggle("on", on);
+  flor.setAttribute("aria-label", on ? "Pausar música" : "Reproducir música");
+};
+const tocar = () => { const p = song.play(); if (p) p.catch(() => {}); };
+song.addEventListener("play", pintarFlor);
+song.addEventListener("pause", pintarFlor);
+flor.onclick = () => { if (song.paused) { quiereMusica = true; tocar(); } else { quiereMusica = false; song.pause(); } };
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) song.pause();
+  else if (quiereMusica) tocar();
+});
+$("seal").onclick = () => { window.scrollTo({ top: 0, behavior: "instant" }); flor.hidden = false; quiereMusica = true; song.volume = 0.8; tocar(); cover.classList.add("open"); document.body.classList.remove("locked"); document.body.classList.add("opened"); };
 
 // cuenta regresiva
 const pad = n => String(n).padStart(2,"0");
