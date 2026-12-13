@@ -46,7 +46,7 @@ body.opened .hero .in>*:nth-child(2){transition-delay:.25s}body.opened .hero .in
 .cover p{margin:0;font-size:14px;letter-spacing:.32em}
 .cover .nm{font:400 clamp(44px,10vw,72px)/1.1 "Pinyon Script",cursive;margin:10px 0 28px;color:#f3e9d2}
 .seal{width:132px;height:132px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#ffd34d,#e09a00 55%,#a86d00);box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 -6px 14px rgba(0,0,0,.25),inset 0 4px 10px rgba(255,255,255,.35);color:#3a2706;font:400 44px/1 "Pinyon Script",cursive;display:grid;place-items:center;margin:0 auto;animation:pulse 2.4s ease-in-out infinite}
-.seal span{display:grid;place-items:center;width:104px;height:104px;border-radius:50%;border:2px dashed rgba(58,39,6,.45)}
+.seal span{display:grid;place-items:center;width:104px;height:104px;border-radius:50%;border:2px dashed rgba(58,39,6,.45);font-size:30px;line-height:1;padding:0 0 0 4px;white-space:nowrap;overflow:hidden}
 @keyframes pulse{50%{transform:scale(1.06)}}
 .cover small{display:block;margin-top:22px;font-size:15px;opacity:.85}
 .cover.open{opacity:0;visibility:hidden}
@@ -162,13 +162,13 @@ body.opened .hero .in>*:nth-child(2){transition-delay:.25s}body.opened .hero .in
 .tk{padding:30px 32px}
 .tk .place{font:600 clamp(26px,3.6vw,34px)/1.1 "Cormorant Garamond",serif}
 .tk .sub{font-size:15px;color:#76654a;margin:4px 0 20px}
-.steps{list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
+.steps{list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 24px}
 .steps li{border-top:1px solid #e3d4b2;padding-top:10px}
 .steps time{display:block;font-weight:600;font-size:15px}
 .steps span{font:italic 500 21px/1.2 "Cormorant Garamond",serif}
 .tk .btn{background:#2e2311;color:#fbf6ea}
 @media(max-width:640px){.ticket{grid-template-columns:1fr}.stub{border-right:0;border-bottom:3px dashed #2e2311;padding:22px 12px;display:flex;justify-content:center;align-items:baseline;gap:12px}.stub .day{font-size:60px}.stub::before,.stub::after{top:auto;bottom:-16px;right:auto}.stub::before{left:-15px}.stub::after{right:-15px}.tk{padding:26px 22px}.when{background-attachment:scroll}}
-@media(max-width:380px){.steps{grid-template-columns:1fr}}
+@media(max-width:640px){.steps{grid-template-columns:1fr;gap:0}.steps li{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:baseline;padding:12px 0}.steps li:last-child{border-bottom:1px solid #e3d4b2}}
 </style>
 <section class="when" id="lugar">
   <div class="wrap">
@@ -180,7 +180,7 @@ body.opened .hero .in>*:nth-child(2){transition-delay:.25s}body.opened .hero .in
         <div class="place">Salón Jardín Monte Frío</div>
         <p class="sub">Ceremonia en el jardín</p>
         <ol class="steps" id="steps"></ol>
-        <a class="btn" href="https://share.google/3vf9VCA6X2CG4Zutq" target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="btn" href="https://maps.app.goo.gl/KYQquHepLoNTniJM7" target="_blank" rel="noopener">Cómo llegar</a>
       </div>
     </div>
   </div>
@@ -218,7 +218,13 @@ body.opened .hero .in>*:nth-child(2){transition-delay:.25s}body.opened .hero .in
 .dress p{max-width:34em;margin:14px auto 0;color:var(--soft)}
 .sw{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:30px 0 0}
 .sw div{display:grid;justify-items:center;gap:8px;font-size:14px}
-@media(max-width:480px){.sw{gap:8px}.sw div{width:62px;font-size:13px;text-align:center;line-height:1.2}.sw i{width:52px!important;height:52px!important}}
+@media(max-width:480px){.sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:360px;margin-inline:auto}.sw div{font-size:13px;text-align:center;line-height:1.2}.sw i{width:50px!important;height:50px!important}}
+.dress .thanks{font:italic 500 clamp(21px,3vw,24px)/1.4 "Cormorant Garamond",serif;color:var(--ink);max-width:26em;margin:40px auto 0}
+.adults{max-width:520px;margin:30px auto 0;border:1px solid var(--line);border-radius:20px;padding:26px 22px;background:var(--cream)}
+.adults .ex{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#b3171c;color:#fff;font-weight:600;font-size:20px;letter-spacing:2px;padding-left:2px;margin:0 auto 12px}
+.adults p{margin:0 auto;color:var(--ink);font-size:17px}
+.adults .hope{font:italic 500 21px "Cormorant Garamond",serif;margin-top:8px;color:var(--wood)}
+.adults .pill{display:inline-block;margin-top:16px;padding:9px 20px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:600;font-size:14px;letter-spacing:.24em}
 .sw i{width:64px;height:64px;border-radius:50%;border:3px solid var(--paper);box-shadow:0 0 0 1px var(--line)}
 .sw .no i{background:#fff;position:relative;overflow:hidden}
 .sw .no i::after{content:"";position:absolute;left:-10%;top:50%;width:120%;height:2px;background:#b3261e;transform:rotate(-45deg)}
@@ -234,6 +240,13 @@ body.opened .hero .in>*:nth-child(2){transition-delay:.25s}body.opened .hero .in
       <div><i style="background:#ead9cf"></i>Palo de rosa</div>
       <div><i style="background:#b3171c"></i>Rojo</div>
       <div><i style="background:#f2b705"></i>Amarillo</div>
+    </div>
+    <p class="thanks">Gracias por ayudarnos a crear la atmósfera que soñamos para este día tan especial.</p>
+    <div class="adults">
+      <span class="ex" aria-hidden="true">!!</span>
+      <p>Adoramos a tus pequeños; sin embargo, este evento está destinado solo para adultos.</p>
+      <p class="hope">¡Esperamos tu comprensión!</p>
+      <span class="pill">NO NIÑOS</span>
     </div>
   </div>
 </section>
@@ -340,10 +353,10 @@ input,select,textarea{font:16px "Josefin Sans",sans-serif;padding:12px 14px;bord
 <script>
 {
 // ====== Datos fáciles de editar ======
-const FECHA = new Date(2027, 2, 21, 18, 0, 0);   // 21 de marzo de 2027, 6:00 p. m.
+const FECHA = new Date(2027, 2, 21, 17, 30, 0);  // 21 de marzo de 2027, 5:30 p. m.
 const WHATSAPP = "529934325040";
 const PASES_SIN_CODIGO = 2;                          // si alguien abre el link sin código
-const ITINERARIO = [["6:00 p. m.","Ceremonia religiosa"],["7:30 p. m.","Brindis y cóctel"],["7:30 p. m.","Recepción"],["9:00 p. m.","Entrada de los novios"]];
+const ITINERARIO = [["5:30 p. m.","Recepción"],["6:00 p. m.","Ceremonia religiosa"],["8:30 p. m.","Entrada de los novios"]];
 const FOTOS = [["balcon2","","Moisés y Karla en el balcón"],["auto2","","Los novios en el auto clásico"],["manos","","Manos con anillo entre girasoles"],["auto","","Junto al auto clásico"],["banca","","Los novios en una banca rústica"],["arco","","Abrazados bajo el arco"],["balcon","","Frente a la puerta de madera"],["byn","","Retrato en blanco y negro en el auto"]];
 // =====================================
 
