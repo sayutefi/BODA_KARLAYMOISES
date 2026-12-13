@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="format-detection" content="telephone=no">
 <title>Moisés &amp; Karla · Nuestra boda</title>
 <meta name="claude:search" content="Invitación web de boda con estilo vintage y girasoles. Se abre tocando un sello de cera; luego muestra los nombres, la fecha con cuenta regresiva, un versículo, los padres, el itinerario, una galería de fotos, el código de vestimenta, la mesa de regalos, el pase de invitados y la confirmación por WhatsApp. Tonos café espresso, crema y amarillo girasol, como una invitación de los años 40.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -315,6 +316,7 @@ input,select,textarea{font:16px "Josefin Sans",sans-serif;padding:12px 14px;bord
 .done p{margin:0 0 18px;color:#cdbb95}
 .err2{color:#ffb4a8}
 .alt{text-align:center;font-size:15px;color:#cdbb95;margin:6px 0 0}
+.alt a{color:var(--sun)!important;text-decoration:none;white-space:nowrap;font-weight:600}
 </style>
 <section class="rsvp" id="rsvp">
   <div class="wrap">
@@ -343,7 +345,7 @@ input,select,textarea{font:16px "Josefin Sans",sans-serif;padding:12px 14px;bord
       <button class="btn" type="submit" id="send">Confirmar asistencia</button>
       <button class="btn ghost" type="button" id="wa">Avisar también por WhatsApp</button>
       <p class="msg" id="msg" aria-live="polite"></p>
-      <p class="alt">¿Prefieres llamar o mandar mensaje? 993 432 5040</p>
+      <p class="alt">¿Prefieres llamar o mandar mensaje? <a href="tel:+529934325040">993 432 5040</a></p>
     </form>
   </div>
 </section>
@@ -353,13 +355,14 @@ input,select,textarea{font:16px "Josefin Sans",sans-serif;padding:12px 14px;bord
 .end::before{content:"";position:absolute;inset:0;background:rgba(24,17,7,.6)}
 .end .wrap{position:relative}
 .end p{font:italic 500 clamp(24px,4vw,34px)/1.35 "Cormorant Garamond",serif;max-width:20em;margin:0 auto}
-.end .sig{font:400 60px/1 "Pinyon Script",cursive;color:var(--sun);margin:28px 0 6px}
+.end .sig{font:400 60px/1 "Pinyon Script",cursive;color:var(--sun);margin:28px 0 10px}
+.end .sig span{display:block}.end .sig .ca{font-size:.6em;color:#f3e9d2;margin-bottom:4px}.end .sig .mk2{white-space:nowrap;font-size:1.2em}
 .end small{font-size:15px;letter-spacing:.2em}
 </style>
 <footer class="end">
   <div class="wrap">
     <p>Será un honor compartir contigo el comienzo de nuestra vida juntos.</p>
-    <div class="sig">Con amor · M &amp; K</div>
+    <div class="sig"><span class="ca">Con amor</span><span class="mk2">M &amp; K</span></div>
     <small>MOISÉS &amp; KARLA · 21.03.2027</small>
   </div>
 </footer>
