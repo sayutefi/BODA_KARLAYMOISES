@@ -46,7 +46,8 @@ body.opened .hero .in>*:nth-child(2){transition-delay:.25s}body.opened .hero .in
 .cover p{margin:0;font-size:14px;letter-spacing:.32em}
 .cover .nm{font:400 clamp(44px,10vw,72px)/1.1 "Pinyon Script",cursive;margin:10px 0 28px;color:#f3e9d2}
 .seal{width:132px;height:132px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#ffd34d,#e09a00 55%,#a86d00);box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 -6px 14px rgba(0,0,0,.25),inset 0 4px 10px rgba(255,255,255,.35);color:#3a2706;font:400 44px/1 "Pinyon Script",cursive;display:grid;place-items:center;margin:0 auto;animation:pulse 2.4s ease-in-out infinite}
-.seal span{display:grid;place-items:center;width:104px;height:104px;border-radius:50%;border:2px dashed rgba(58,39,6,.45);font-size:30px;line-height:1;padding:0 0 0 4px;white-space:nowrap;overflow:hidden}
+.seal{position:relative;padding:0;-webkit-appearance:none;appearance:none}
+.seal span{position:absolute;inset:14px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px dashed rgba(58,39,6,.45);font-size:30px;line-height:1;padding-top:4px;white-space:nowrap}
 @keyframes pulse{50%{transform:scale(1.06)}}
 .cover small{display:block;margin-top:22px;font-size:15px;opacity:.85}
 .cover.open{opacity:0;visibility:hidden}
@@ -187,11 +188,12 @@ body.opened .hero .in>*:nth-child(2){transition-delay:.25s}body.opened .hero .in
 </section>
 
 <style>
-.mos{columns:3;column-gap:14px;margin-top:30px}
-.mos button{display:block;width:100%;padding:0;margin:0 0 14px;border:0;border-radius:14px;overflow:hidden;cursor:zoom-in;background:var(--line);break-inside:avoid}
+.mos{display:flex;gap:14px;align-items:flex-start;margin-top:30px}
+.mos .col{flex:1;display:flex;flex-direction:column;gap:14px}
+.mos button{display:block;width:100%;padding:0;margin:0;border:0;border-radius:14px;overflow:hidden;cursor:zoom-in;background:var(--line)}
 .mos img{width:100%;height:auto;display:block;transition:transform .6s}
 .mos button:hover img{transform:scale(1.04)}
-@media(max-width:760px){.mos{columns:2;column-gap:10px}.mos button{margin-bottom:10px}}
+@media(max-width:760px){.mos,.mos .col{gap:10px}}
 .lb{position:fixed;inset:0;z-index:60;background:rgba(15,10,4,.94);display:none;place-items:center}
 .lb.on{display:grid}
 .lb img{max-width:92vw;max-height:84vh;border-radius:10px}
@@ -256,6 +258,9 @@ body.opened .hero .in>*:nth-child(2){transition-delay:.25s}body.opened .hero .in
 .gift p{max-width:32em;margin:0 auto;font:italic 500 21px/1.5 "Cormorant Garamond",serif;color:var(--soft)}
 .gcard{max-width:440px;margin:30px auto 0;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:30px 24px}
 .gcard b{display:block;font-size:13px;letter-spacing:.24em;font-weight:600;color:var(--wood)}
+.gcard.env{margin-top:18px;padding:26px 24px}
+.gcard.env svg{display:block;margin:0 auto 10px}
+.gift .envt{font:400 clamp(40px,8vw,52px)/1.1 "Pinyon Script",cursive;color:var(--wood);margin:0}
 .gcard .num{font:600 40px/1.2 "Cormorant Garamond",serif;margin:6px 0 18px;letter-spacing:.04em}
 </style>
 <section class="gift" id="regalos">
@@ -267,6 +272,16 @@ body.opened .hero .in>*:nth-child(2){transition-delay:.25s}body.opened .hero .in
       <b>LIVERPOOL · NÚMERO DE EVENTO</b>
       <div class="num">60024147</div>
       <a class="btn" href="https://mesaderegalos.liverpool.com.mx/milistaderegalos/60024147" target="_blank" rel="noopener">Ver mesa de regalos</a>
+    </div>
+    <div class="gcard env">
+      <svg viewBox="0 0 120 84" width="120" height="84" aria-hidden="true">
+        <rect x="4" y="10" width="112" height="70" rx="8" fill="#fffaf0" stroke="#8a5a2b" stroke-width="3"/>
+        <path d="M6 14 L60 52 L114 14" fill="none" stroke="#8a5a2b" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M6 78 L46 44 M114 78 L74 44" fill="none" stroke="#d8bf94" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="60" cy="52" r="11" fill="#f2b705" stroke="#a86d00" stroke-width="2"/>
+        <path d="M60 57 C54 52 55 47 58 47 C59.5 47 60 48.5 60 49.5 C60 48.5 60.5 47 62 47 C65 47 66 52 60 57 Z" fill="#7a4a10"/>
+      </svg>
+      <p class="envt">Lluvia de sobres</p>
     </div>
   </div>
 </section>
@@ -388,7 +403,23 @@ tick(); setInterval(tick, 1000);
 $("steps").innerHTML = ITINERARIO.map(([t,a]) => `<li><time>${t}</time><span>${a}</span></li>`).join("");
 
 // galería + visor
-$("mos").innerHTML = FOTOS.map(([f,c,a], i) => `<button class="${c}" data-i="${i}" aria-label="Ampliar: ${a}"><img src="img/${f}.jpg" alt="${a}" loading="lazy" width="${/balcon2|auto2|banca|arco/.test(f)?2:3}" height="${/balcon2|auto2|banca|arco/.test(f)?3:2}"></button>`).join("");
+const VERT = /balcon2|auto2|banca|arco/;
+let nCols = 0;
+const layoutGal = () => {
+  const n = innerWidth <= 760 ? 2 : 3;
+  if (n === nCols) return;
+  const first = nCols === 0;
+  nCols = n;
+  const cols = Array.from({length:n}, () => ({h:0, html:""}));
+  FOTOS.forEach(([f,c,a], i) => {
+    const v = VERT.test(f), col = cols.reduce((m, x) => x.h < m.h ? x : m);
+    col.h += v ? 1.5 : 0.667;
+    col.html += `<button data-i="${i}" aria-label="Ampliar: ${a}"${first ? "" : ' class="rv vis"'}><img src="img/${f}.jpg" alt="${a}" loading="lazy" width="${v?2:3}" height="${v?3:2}"></button>`;
+  });
+  $("mos").innerHTML = cols.map(c => `<div class="col">${c.html}</div>`).join("");
+};
+layoutGal();
+addEventListener("resize", layoutGal);
 let cur = 0;
 const lb = $("lb"), lbimg = $("lbimg");
 const show = i => { cur = (i + FOTOS.length) % FOTOS.length; lbimg.src = `img/${FOTOS[cur][0]}.jpg`; lbimg.alt = FOTOS[cur][2]; };
@@ -497,7 +528,7 @@ $("f").addEventListener("submit", async e => {
   }
 });
 // transiciones al hacer scroll
-const sel = ".verse .sf, .verse blockquote, .verse cite, .verse p, .yes .tx > *, .fam .kick, .fam h2, .names > *, .par > div, .when .kick, .when h2, .ticket, .steps li, #momentos .kick, #momentos h2, .mos button, .dress .wrap > *, .sw div, .gift .wrap > *, .rsvp .kick, .rsvp h2, .pass, form > *, .end .wrap > *";
+const sel = ".verse .sf, .verse blockquote, .verse cite, .verse p, .yes .tx > *, .fam .kick, .fam h2, .names > *, .par > div, .when .kick, .when h2, .ticket, .steps li, #momentos .kick, #momentos h2, .mos, .dress .wrap > *, .sw div, .gift .wrap > *, .rsvp .kick, .rsvp h2, .pass, form > *, .end .wrap > *";
 const zoom = ".yes > img";
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("vis"); io.unobserve(e.target); } }), {threshold:.15, rootMargin:"0px 0px -40px 0px"});
 document.querySelectorAll(zoom).forEach(el => { el.classList.add("rv","zm"); el.style.transitionDuration = "1.6s"; io.observe(el); });
